@@ -1,0 +1,17 @@
+# 80 포트로 들어온 모든 요청을 같은 호스트와 경로의 HTTPS로 넘긴다.
+# 301은 클라이언트가 POST를 GET으로 바꿔 다시 보낼 수 있어, 메서드와 본문을 보존하는 308을 쓴다.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: http-to-https-redirect
+  namespace: envoy-gateway-system
+spec:
+  parentRefs:
+    - name: main-gateway
+      sectionName: http
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 308
