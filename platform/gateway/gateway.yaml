@@ -9,9 +9,11 @@ metadata:
 spec:
   gatewayClassName: envoy
   listeners:
+    # 80 포트에는 같은 네임스페이스의 HTTPS 리다이렉트 route만 붙는다.
+    # 애플리케이션 route가 평문 HTTP로 서비스되지 않도록 다른 네임스페이스를 막는다.
     - name: http
       protocol: HTTP
       port: 80
       allowedRoutes:
         namespaces:
-          from: All
+          from: Same

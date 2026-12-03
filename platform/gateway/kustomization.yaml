@@ -14,6 +14,7 @@ resources:
   - haproxy-daemonset.yaml
   - gatewayclass.yaml
   - gateway.yaml
+  - http-redirect.yaml
   - certificate.yaml
 
 configMapGenerator:
