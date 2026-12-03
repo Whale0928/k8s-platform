@@ -4,7 +4,7 @@
 
 HAProxy가 공개 노드의 80/443 TCP 트래픽을 PROXY Protocol v2로 전달하고,
 Envoy Gateway가 TLS 종료와 Gateway API(HTTPRoute) 라우팅을 처리한다.
-80 포트 리스너는 `envoy-gateway-system`의 route만 허용하고, 모든 요청을 HTTPS로 301 리다이렉트한다.
+80 포트 리스너는 `envoy-gateway-system`의 route만 허용하고, 모든 요청을 HTTPS로 308 리다이렉트한다.
 애플리케이션 HTTPRoute는 HTTPS 리스너에만 붙는다.
 와일드카드 인증서는 DNS-01(Cloudflare, Route53)로 발급/갱신된다.
 
