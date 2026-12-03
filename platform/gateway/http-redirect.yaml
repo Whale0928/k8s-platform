@@ -6,11 +6,18 @@ metadata:
   name: http-to-https-redirect
   namespace: envoy-gateway-system
 spec:
+  # API 서버가 채우는 기본값을 명시해 Argo CD 비교에서 차이가 나지 않게 한다.
   parentRefs:
-    - name: main-gateway
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: main-gateway
       sectionName: http
   rules:
-    - filters:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      filters:
         - type: RequestRedirect
           requestRedirect:
             scheme: https
