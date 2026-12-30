@@ -174,6 +174,8 @@ Deploy via ArgoCD:
 kubectl apply -k apps/
 ```
 
+[홈랩 OpenBao](platform/openbao/README.md)는 위 명령에서 제외했다. 전용 Application을 수동으로 등록하고 초기화를 마친 뒤 외부 경로를 연다.
+
 ## New Node Setup (Homelab)
 
 Tailscale VPN 환경에서 새 노드 추가 시 설정한다. 아래 예시는 설정 파일이 없는 신규 노드 전용이다. 기존 노드에서는 `config.yaml`을 덮어쓰거나 netfilter 모드를 일괄 변경하지 않는다. pve-pod-1처럼 인터페이스에서 IPv4·IPv6를 자동 선택하는 노드에 IPv4 전용 `node-ip`를 추가하지 않는다.

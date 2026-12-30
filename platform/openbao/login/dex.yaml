@@ -1,0 +1,85 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: openbao-dex
+spec:
+  secretName: openbao-dex-tls
+  issuerRef:
+    name: internal
+  dnsNames:
+    - openbao-dex.openbao.svc
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openbao-dex
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: openbao-dex
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: openbao-dex
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: dex
+          image: ghcr.io/dexidp/dex:v2.46.1
+          command: [dex, serve, /config/config.yaml]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          envFrom:
+            - secretRef:
+                name: openbao-login
+          ports:
+            - name: https
+              containerPort: 5554
+          readinessProbe:
+            httpGet:
+              scheme: HTTPS
+              port: https
+              path: /dex/.well-known/openid-configuration
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: /config
+              readOnly: true
+            - name: tls
+              mountPath: /tls
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: dex-config
+        - name: tls
+          secret:
+            secretName: openbao-dex-tls
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: openbao-dex
+spec:
+  selector:
+    app.kubernetes.io/name: openbao-dex
+  ports:
+    - name: https
+      port: 5554
+      targetPort: https

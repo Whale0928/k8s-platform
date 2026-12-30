@@ -1,0 +1,28 @@
+# 수동 등록 전용. apps/kustomization.yaml에는 포함하지 않는다.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: openbao
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://openbao.github.io/openbao-helm
+      chart: openbao
+      targetRevision: 0.30.9
+      helm:
+        releaseName: openbao
+        skipTests: true
+        valueFiles:
+          - $values/platform/openbao/values.yaml
+    - repoURL: https://github.com/Whale0928/k8s-platform
+      targetRevision: main
+      ref: values
+      path: platform/openbao
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: openbao
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

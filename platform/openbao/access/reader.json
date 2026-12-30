@@ -1,0 +1,25 @@
+{
+  "role_type": "oidc",
+  "user_claim": "sub",
+  "bound_audiences": [
+    "openbao"
+  ],
+  "oidc_scopes": [
+    "federated:id",
+    "groups"
+  ],
+  "bound_claims_type": "string",
+  "bound_claims": {
+    "/federated_claims/connector_id": "github",
+    "groups": "bottle-note"
+  },
+  "allowed_redirect_uris": [
+    "https://openbao.dead-whale.org/ui/vault/auth/oidc/oidc/callback"
+  ],
+  "token_policies": [
+    "reader"
+  ],
+  "token_no_default_policy": true,
+  "token_ttl": "15m",
+  "token_explicit_max_ttl": "15m"
+}
