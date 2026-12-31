@@ -9,12 +9,15 @@ spec:
   writeBackConfig:
     method: "git"
     gitConfig:
-      repository: "https://github.com/bottle-note/environment-variables"
+      repository: "https://github.com/bottle-note/deploy"
       branch: "main"
-      writeBackTarget: "kustomization"
+      writeBackTarget: "kustomization:/deploy/overlays/development"
 
   applicationRefs:
     - namePattern: "bottlenote-development"
+      labelSelectors:
+        matchLabels:
+          bottlenote.io/gitops-write: "development"
       images:
         # 통합 API: 개발 overlay가 처음부터 이 이미지 이름으로 배포하므로 forceUpdate가 필요 없다
         - alias: "api"

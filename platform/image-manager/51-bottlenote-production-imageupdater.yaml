@@ -9,12 +9,15 @@ spec:
   writeBackConfig:
     method: "git"
     gitConfig:
-      repository: "https://github.com/bottle-note/environment-variables"
+      repository: "https://github.com/bottle-note/deploy"
       branch: "main"
-      writeBackTarget: "kustomization"
+      writeBackTarget: "kustomization:/deploy/overlays/production"
 
   applicationRefs:
     - namePattern: "bottlenote-production"
+      labelSelectors:
+        matchLabels:
+          bottlenote.io/gitops-write: "production"
       images:
         # 운영 백엔드는 통합 api 하나다. product-api·admin-api 이미지는 더 발행하지 않는다.
         - alias: "api"
