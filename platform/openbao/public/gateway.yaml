@@ -46,6 +46,24 @@ spec:
   rules:
     - matches:
         - path:
+            type: Exact
+            value: /
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /ui2
+            statusCode: 302
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ui2
+      backendRefs:
+        - name: openbao-ui
+          port: 8443
+    - matches:
+        - path:
             type: PathPrefix
             value: /
       backendRefs:

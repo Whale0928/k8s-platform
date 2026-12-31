@@ -3,3 +3,8 @@ kind: Kustomization
 namespace: openbao
 resources:
   - gateway.yaml
+  - ui.yaml
+configMapGenerator:
+  - name: openbao-ui-proxy
+    files:
+      - haproxy.cfg
