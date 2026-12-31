@@ -1,0 +1,17 @@
+--- a/platform/image-manager/51-bottlenote-production-imageupdater.yaml
++++ b/platform/image-manager/51-bottlenote-production-imageupdater.yaml
+@@ -7,12 +7,12 @@
+   namespace: bottlenote
+
+   writeBackConfig:
+     method: "git"
+     gitConfig:
+-      repository: "https://github.com/bottle-note/environment-variables"
++      repository: "https://github.com/bottle-note/deploy"
+       branch: "main"
+-      writeBackTarget: "kustomization"
++      writeBackTarget: "kustomization:/deploy/overlays/production"
+
+   applicationRefs:
+     - namePattern: "bottlenote-production/paused"
+       images:

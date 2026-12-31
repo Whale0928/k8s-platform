@@ -1,5 +1,7 @@
 # BottleNote 배포 운영 가이드
 
+> 저장소 이관 중에는 [BottleNote 저장소 전환 절차](<BottleNote 저장소 전환/README.md>)에서 환경별 기록 대상을 먼저 확인한다. 아래 설명은 이관 전 기준이다.
+
 마지막 원격 코드·Actions 확인: 2026.09.05 KST
 
 이 문서는 BottleNote 애플리케이션의 현재 배포 계약을 사람과 AI 운영자가 같은 방식으로 해석하도록 만든 실행 기준이다. 표준 경로는 `애플리케이션 저장소 → Zot Registry → Argo CD Image Updater → environment-variables → Argo CD → Kubernetes`이며, GitHub Actions 성공만으로 배포 완료를 선언하지 않는다.

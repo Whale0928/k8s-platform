@@ -1,0 +1,11 @@
+--- a/platform/image-manager/50-bottlenote-development-imageupdater.yaml
++++ b/platform/image-manager/50-bottlenote-development-imageupdater.yaml
+@@ -12,7 +12,7 @@
+       repository: "https://github.com/bottle-note/deploy"
+       branch: "main"
+       writeBackTarget: "kustomization:/deploy/overlays/development"
+
+   applicationRefs:
+-    - namePattern: "bottlenote-development/paused"
++    - namePattern: "bottlenote-development"
+       images:

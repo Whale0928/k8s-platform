@@ -10,6 +10,7 @@ spec:
   description: Bottlenote 프로젝트
   sourceRepos:
     - https://github.com/bottle-note/environment-variables
+    - https://github.com/bottle-note/deploy
   sourceNamespaces:
     - bottlenote
   destinations:
