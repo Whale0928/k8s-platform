@@ -5,15 +5,14 @@
     "openbao"
   ],
   "oidc_scopes": [
-    "federated:id",
-    "groups"
+    "federated:id"
   ],
   "bound_claims_type": "string",
   "bound_claims": {
-    "/federated_claims/connector_id": "github",
-    "groups": "bottle-note"
+    "/federated_claims/connector_id": "bottle-note"
   },
   "allowed_redirect_uris": [
+    "https://openbao.dead-whale.org/ui2/api/auth/oidc/callback",
     "https://openbao.dead-whale.org/ui/vault/auth/oidc/oidc/callback"
   ],
   "token_policies": [

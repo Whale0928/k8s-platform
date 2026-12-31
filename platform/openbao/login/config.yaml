@@ -13,14 +13,25 @@ staticClients:
     name: OpenBao
     secretEnv: OIDC_CLIENT_SECRET
     redirectURIs:
+      - https://openbao.dead-whale.org/ui2/api/auth/oidc/callback
       - https://openbao.dead-whale.org/ui/vault/auth/oidc/oidc/callback
 connectors:
   - type: github
     id: github
-    name: GitHub
+    name: GitHub (owner)
     config:
       clientID: $GITHUB_CLIENT_ID
       clientSecret: $GITHUB_CLIENT_SECRET
       redirectURI: https://openbao.dead-whale.org/dex/callback
       useLoginAsID: false
-      loadAllGroups: true
+  - type: github
+    name: GitHub (bottle-note)
+    config:
+      clientID: $GITHUB_CLIENT_ID
+      clientSecret: $GITHUB_CLIENT_SECRET
+      redirectURI: https://openbao.dead-whale.org/dex/callback
+      useLoginAsID: false
+      # 조직 설정을 빼면 alias를 해석할 수 없고, 조직명을 바꾸면 reader의 ID와 달라진다.
+      orgs:
+        - name: &readerOrg bottle-note
+    id: *readerOrg

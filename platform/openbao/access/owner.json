@@ -13,6 +13,7 @@
     "/federated_claims/user_id": "75371249"
   },
   "allowed_redirect_uris": [
+    "https://openbao.dead-whale.org/ui2/api/auth/oidc/callback",
     "https://openbao.dead-whale.org/ui/vault/auth/oidc/oidc/callback"
   ],
   "token_policies": [
